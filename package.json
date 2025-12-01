@@ -17,6 +17,7 @@
 		"vite": "^7.1.10"
 	},
 	"dependencies": {
+		"@sendgrid/mail": "^8.1.6",
 		"@stripe/stripe-js": "^8.5.3",
 		"stripe": "^20.0.0"
 	}
