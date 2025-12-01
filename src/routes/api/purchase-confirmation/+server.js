@@ -12,7 +12,7 @@ const stripe = new Stripe(STRIPE_API_KEY, { apiVersion: "2022-11-15" });
 sgMail.setApiKey(SENDGRID_API_KEY);
 
 const PDF_GUIDE_URL =
-  "https://narrify-public.s3.eu-central-1.amazonaws.com/sample.pdf"; //TODO replace UIF with your PDF URL
+  "https://narrify-public.s3.eu-central-1.amazonaws.com/sample.pdf"; //TODOreplace UIF with your PDF URL
 
 export async function POST({ request }) {
   const body = await request.text(); // Get the raw body
@@ -26,7 +26,7 @@ export async function POST({ request }) {
     );
 
     const customerEmail = stripeEvent.data.object.customer_details.email;
-    const customerName = stripeEvent.customer_details.name;
+    const customerName = stripeEvent.data.object.customer_details.name;
 
     const response = await fetch(PDF_GUIDE_URL);
     const pdfBuffer = await response.arrayBuffer();
