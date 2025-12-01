@@ -26,7 +26,7 @@ export async function POST({ request }) {
     );
 
     const customerEmail = stripeEvent.data.object.customer_details.email;
-    const customerName = stripeEvent.customer_details.name;
+    const customerName = stripeEvent.data.object.customer_details.name;
 
     const response = await fetch(PDF_GUIDE_URL);
     const pdfBuffer = await response.arrayBuffer();
@@ -44,7 +44,7 @@ export async function POST({ request }) {
     <p>Best regards,<br/>Alex</p>
     `,
     attachments:[{
-        content: pdfBase64,
+        content: base64Pdf,
         filename: "The_Scotland_Travel_Guide.pdf",
         type: "application/pdf",
         disposition: "attachment"
